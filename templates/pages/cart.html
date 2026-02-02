@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Cart | Bookstore{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2 rounded-2xl border bg-white dark:bg-slate-900 p-6">
+    <h1 class="text-xl font-semibold mb-4">Your Cart</h1>
+    {% include 'pages/partials/cart_items.html' %}
+  </div>
+  <div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+    <div class="text-sm text-slate-500">Subtotal</div>
+    <div class="text-2xl font-semibold">${{ cart.total_price }}</div>
+    <a href="/checkout" class="mt-4 block w-full text-center px-4 py-2 rounded-2xl bg-indigo-600 text-white">Checkout</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Admin Reviews{% endblock %}
+{% block content %}
+{% include 'admin_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Reviews</h1>
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  {% for r in reviews %}
+    <div class="border rounded-xl p-3 mb-2">
+      <div class="font-medium">Book #{{ r.book_id }}</div>
+      <div class="text-sm text-slate-500">{{ r.content }}</div>
+      <div class="mt-2 text-sm">
+        <a href="/admin-ui/reviews/{{ r.id }}/approve" class="text-emerald-600">Approve</a>
+        <span class="mx-2 text-slate-300">|</span>
+        <a href="/admin-ui/reviews/{{ r.id }}/reject" class="text-rose-600">Reject</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

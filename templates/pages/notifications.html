@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Notifications | Bookstore{% endblock %}
+{% block content %}
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  <h1 class="text-xl font-semibold mb-4">Notifications</h1>
+  <div class="space-y-3">
+    {% for n in notifications %}
+      <div class="border rounded-xl p-4">
+        <div class="font-medium">{{ n.title }}</div>
+        <div class="text-sm text-slate-500">{{ n.content }}</div>
+        <a href="/notifications/{{ n.id }}/read" class="text-sm text-indigo-600">Mark read</a>
+      </div>
+    {% empty %}
+      {% include 'components/empty_state.html' with title='No notifications' subtitle='All caught up.' %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

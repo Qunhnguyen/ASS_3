@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order.id }} | Bookstore{% endblock %}
+{% block content %}
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  <h1 class="text-xl font-semibold">Order #{{ order.id }}</h1>
+  <div class="text-sm text-slate-500">Total: ${{ order.total_amount }}</div>
+  <div class="text-sm mt-1">
+    {% if payment %}
+      {% if payment.status == 1 %}
+        <span class="text-emerald-600">Paid</span>
+      {% elif payment.status == 2 %}
+        <span class="text-rose-600">Payment Failed</span>
+      {% else %}
+        <span class="text-amber-600">Payment Pending</span>
+      {% endif %}
+    {% else %}
+      <span class="text-slate-500">Unpaid</span>
+    {% endif %}
+  </div>
+  <div class="mt-4">
+    <h2 class="font-semibold mb-2">Items</h2>
+    {% for item in order.items.all %}
+      <div class="flex items-center justify-between border-b py-2">
+        <div>{{ item.book.title }}</div>
+        <div>${{ item.line_total }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

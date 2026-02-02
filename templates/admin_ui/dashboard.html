@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+{% include 'admin_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Admin Dashboard</h1>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+    <div class="text-sm text-slate-500">Total Orders</div>
+    <div class="text-2xl font-semibold">{{ kpis.total_orders }}</div>
+  </div>
+  <div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+    <div class="text-sm text-slate-500">Revenue</div>
+    <div class="text-2xl font-semibold">${{ kpis.revenue }}</div>
+  </div>
+  <div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+    <div class="text-sm text-slate-500">Low Stock</div>
+    <div class="text-2xl font-semibold">{{ kpis.low_stock }}</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{# expects: headers(list), rows(list of list) #}
+<div class="overflow-x-auto border rounded-2xl">
+  <table class="min-w-full text-sm">
+    <thead class="bg-slate-50 dark:bg-slate-800">
+      <tr>
+        {% for h in headers %}
+          <th class="text-left px-4 py-3">{{ h }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for row in rows %}
+        <tr>
+          {% for cell in row %}
+            <td class="px-4 py-3">{{ cell }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

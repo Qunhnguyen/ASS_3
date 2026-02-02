@@ -1,0 +1,5 @@
+{# expects: title(optional) #}
+<div class="rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+  {% if title %}<div class="text-sm text-slate-500 mb-2">{{ title }}</div>{% endif %}
+  {{ slot }}
+</div>

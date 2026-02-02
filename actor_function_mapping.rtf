@@ -1,0 +1,123 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs22
+\b 1) Actor / Chuc nang \u8596? Code \u8596? DB\b0\par
+\b Khach hang\b0\par
+- Dang ky/dang nhap/dang xuat\par
+  -> views.py: register_view, login_view, logout_view\par
+  -> models.py: user, authsession\par
+- Tim kiem sach\par
+  -> views.py: books_list, catalog.py::list_books()\par
+  -> book, category, tag, booktag\par
+- Xem chi tiet sach\par
+  -> views.py: book_detail\par
+  -> book, bookimage, bookedition, review, rating\par
+- Gio hang (add/update/remove)\par
+  -> views.py: add_to_cart, cart_update_qty, cart_remove\par
+  -> cart, cartitem\par
+- Dat hang\par
+  -> services.py::OrderService.createOrder()\par
+  -> order, orderitem, orderhistory, inventoryitem\par
+- Thanh toan\par
+  -> services.py::PaymentService.processPayment()\par
+  -> payment, paymentmethod, paymenttransaction\par
+- Theo doi don hang\par
+  -> views.py: orders_list, order_detail\par
+  -> order, orderitem, orderstatus\par
+- Wishlist\par
+  -> views.py: wishlist_view, wishlist_add, wishlist_remove\par
+  -> wishlist, wishlistitem\par
+- Thong bao\par
+  -> views.py: notifications_view, mark_notification_read\par
+  -> notification, notificationtemplate\par
+- Support ticket\par
+  -> views.py: support_list, support_detail\par
+  -> supportticket, ticketmessage\par
+- Review/Rating\par
+  -> views.py: submit_review, reviews.py\par
+  -> review, rating\par
+\par
+\b Quan tri vien\b0\par
+- Dashboard KPI\par
+  -> admin.py::kpis()\par
+  -> order, inventoryitem\par
+- Quan ly sach\par
+  -> admin-ui/books + InventoryStaffService\par
+  -> book, bookedition, bookimage\par
+- Quan ly danh muc (category/tag/author/publisher)\par
+  -> admin_ui/* pages\par
+  -> category, tag, author, publisher\par
+- Quan ly nguoi dung\par
+  -> admin_ui/users\par
+  -> user, role, userrole\par
+- Quan ly don hang\par
+  -> admin_ui/orders + services.py::updateStatus()\par
+  -> order, orderstatus\par
+- Cap nhat thanh toan\par
+  -> admin_ui/payments + PaymentService.confirmPayment()\par
+  -> payment, paymenttransaction, invoice\par
+- Quan ly van chuyen\par
+  -> admin_ui/shipping + ShipmentService.createShipment()\par
+  -> shipment, shipmentitem, trackingevent\par
+- Review moderation\par
+  -> admin_ui/reviews + ReviewsUiService.approve()\par
+  -> review, rating\par
+- Admin Support\par
+  -> admin_ui/support\par
+  -> supportticket, ticketmessage\par
+\par
+\b Nhan vien nhap sach\b0\par
+- Them/Cap nhat/Xoa sach\par
+  -> inventory/services.py::InventoryStaffService.addBook/updateBook/removeBook\par
+  -> book, bookedition, bookimage\par
+- Kiem tra ton kho\par
+  -> services.py::checkStock()\par
+  -> inventoryitem\par
+- Nhap kho (receipt)\par
+  -> services.py::receive_stock_simple()\par
+  -> stockreceipt, stockmovement, inventoryitem\par
+- Movement history\par
+  -> inventory_ui/movements\par
+  -> stockmovement\par
+\par
+\b He thong thanh toan (mock)\b0\par
+- Tao payment\par
+  -> PaymentService.processPayment()\par
+  -> payment\par
+- Confirm/Fail payment\par
+  -> PaymentService.confirmPayment()\par
+  -> payment, invoice, notification\par
+\par
+\b He thong van chuyen (mock)\b0\par
+- Tao shipment\par
+  -> ShipmentService.createShipment()\par
+  -> shipment\par
+- Update status\par
+  -> ShipmentService.updateShipmentStatus()\par
+  -> trackingevent, orderstatus\par
+\par
+\b Module goi y\b0\par
+- Analyze + Generate\par
+  -> services.py\par
+  -> recommendationengine, recommendationlist, recommendationitem, userbehaviorevent\par
+\par
+\b 2) Lop / DAO \u8596? Code \u8596? DB\b0\par
+UserDao -> repositories.py::UserRepository -> user, admin, role, userrole\par
+AuthSessionDao -> repositories.py::AuthSessionRepository -> authsession\par
+BookDao -> repositories.py::BookRepository -> book, category, publisher, language, booktag\par
+InventoryDao -> services.py::InventoryRepository -> inventoryitem, warehouse\par
+CartDao -> services.py::CartRepository -> cart, cartitem\par
+WishlistDao -> services.py::WishlistRepository -> wishlist, wishlistitem\par
+OrderDao -> services.py::OrderRepository -> order, orderitem, orderhistory, cancellationrequest\par
+StatusDao -> services.py::StatusRepository -> orderstatus\par
+PaymentDao -> services.py::PaymentRepository -> payment, paymenttransaction\par
+ShipmentDao -> services.py::ShipmentRepository -> shipment, trackingevent, shipmentitem\par
+StockDao -> services.py::StockRepository -> stockreceipt, stockmovement\par
+\par
+\b 3) So do tuan tu / hoat dong \u8596? Code \u8596? DB\b0\par
+Checkout -> Order -> Payment\par
+views.py::checkout()\par
+services.py::OrderService.createOrder() -> order, orderitem, inventoryitem, orderhistory\par
+services.py::PaymentService.processPayment() -> payment\par
+services.py::PaymentService.confirmPayment() -> payment, invoice, notification, orderstatus\par
+}

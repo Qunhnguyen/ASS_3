@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Home | Bookstore{% endblock %}
+{% block content %}
+<section class="rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white p-10 mb-8">
+  <div class="max-w-2xl">
+    <h1 class="text-3xl font-semibold">Find your next favorite book</h1>
+    <p class="mt-2 text-sm text-indigo-100">Discover top picks, new releases, and curated collections.</p>
+    <div class="mt-6">
+      <a href="/books" class="inline-flex items-center px-4 py-2 rounded-2xl bg-white text-indigo-700 font-medium">Browse Books</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="text-xl font-semibold mb-4">Featured Books</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for book in featured %}
+      <a href="/books/{{ book.id }}" class="rounded-2xl border bg-white dark:bg-slate-900 p-4 shadow-sm">
+        <div class="text-sm text-slate-500">{{ book.category.name }}</div>
+        <div class="font-semibold mt-1">{{ book.title }}</div>
+        <div class="text-sm text-slate-500 mt-2">${{ book.price }}</div>
+      </a>
+    {% empty %}
+      {% include 'components/empty_state.html' with title='No featured books' subtitle='Please add books to the catalog.' %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

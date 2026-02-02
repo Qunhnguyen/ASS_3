@@ -1,0 +1,12 @@
+<div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for book in books_page %}
+    <a href="/books/{{ book.id }}" class="rounded-2xl border bg-white dark:bg-slate-900 p-4 shadow-sm">
+      <div class="text-sm text-slate-500">{{ book.category.name }}</div>
+      <div class="font-semibold mt-1">{{ book.title }}</div>
+      <div class="text-sm text-slate-500 mt-2">${{ book.price }}</div>
+    </a>
+  {% empty %}
+    {% include 'components/empty_state.html' with title='No books found' subtitle='Try adjusting your filters.' %}
+  {% endfor %}
+</div>
+{% include 'components/pagination.html' with page_obj=books_page base_url='?'|add:base_query %}

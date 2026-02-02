@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="h-full" x-data="{dark: false}" x-bind:class="dark ? 'dark' : ''">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bookstore{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { borderRadius: { '2xl': '1rem' } } }
+    }
+  </script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x" defer></script>
+</head>
+<body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  {% include 'partials/navbar.html' %}
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% if messages %}
+      <div class="fixed top-6 right-6 z-50 space-y-3">
+        {% for message in messages %}
+          <div class="rounded-2xl shadow-lg px-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="text-sm">{{ message }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/footer.html' %}
+
+  <script>
+    document.addEventListener('htmx:responseError', function() {
+      alert('Request failed. Please try again.');
+    });
+  </script>
+</body>
+</html>

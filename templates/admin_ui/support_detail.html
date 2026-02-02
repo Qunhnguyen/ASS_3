@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Support Ticket{% endblock %}
+{% block content %}
+{% include 'admin_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Ticket #{{ ticket.id }}</h1>
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  <div class="font-medium mb-2">{{ ticket.subject }}</div>
+  <div class="space-y-3">
+    {% for m in messages %}
+      <div class="border rounded-xl p-3">
+        <div class="text-sm">{{ m.content }}</div>
+      </div>
+    {% endfor %}
+  </div>
+  <form method="post" class="mt-4">
+    {% csrf_token %}
+    <input name="content" placeholder="Reply" class="w-full px-3 py-2 border rounded-2xl mb-3" />
+    <button class="px-4 py-2 rounded-2xl bg-indigo-600 text-white">Send</button>
+  </form>
+</div>
+{% endblock %}

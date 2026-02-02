@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Admin Authors{% endblock %}
+{% block content %}
+{% include 'admin_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Authors</h1>
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  {% for a in authors %}
+    <div class="flex items-center justify-between border rounded-xl p-3">
+      <div>{{ a.full_name }}</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

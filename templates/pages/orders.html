@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Orders | Bookstore{% endblock %}
+{% block content %}
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  <h1 class="text-xl font-semibold mb-4">Your Orders</h1>
+  <div class="space-y-3">
+    {% for item in orders_with_payment %}
+      {% with o=item.order status=item.payment_status %}
+      <div class="flex items-center justify-between border rounded-xl p-4">
+        <div>
+          <div class="font-medium">Order #{{ o.id }}</div>
+          <div class="text-sm text-slate-500">Total: ${{ o.total_amount }}</div>
+          <div class="text-sm">
+            {% if status == 1 %}
+              <span class="text-emerald-600">Paid</span>
+            {% elif status == 2 %}
+              <span class="text-rose-600">Payment Failed</span>
+            {% elif status == 0 %}
+              <span class="text-amber-600">Payment Pending</span>
+            {% else %}
+              <span class="text-slate-500">Unpaid</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/orders/{{ o.id }}" class="text-sm">Details</a>
+          <a href="/payments" class="text-sm text-indigo-600">Pay</a>
+          <a href="/orders/{{ o.id }}/cancel" class="text-sm text-rose-600">Cancel</a>
+        </div>
+      </div>
+      {% endwith %}
+    {% empty %}
+      {% include 'components/empty_state.html' with title='No orders yet' subtitle='Place your first order to see it here.' %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

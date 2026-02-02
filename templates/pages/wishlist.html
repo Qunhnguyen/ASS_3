@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Wishlist | Bookstore{% endblock %}
+{% block content %}
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  <h1 class="text-xl font-semibold mb-4">Wishlist</h1>
+  <div class="space-y-3">
+    {% for item in items %}
+      <div class="flex items-center justify-between border rounded-xl p-4">
+        <div class="font-medium">{{ item.book.title }}</div>
+        <div class="flex items-center gap-2">
+          <a href="/books/{{ item.book.id }}" class="text-sm">View</a>
+          <a href="/wishlist/remove/{{ item.id }}" class="text-sm text-rose-600">Remove</a>
+        </div>
+      </div>
+    {% empty %}
+      {% include 'components/empty_state.html' with title='Wishlist empty' subtitle='Save books for later.' %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

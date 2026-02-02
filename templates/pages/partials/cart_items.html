@@ -1,0 +1,26 @@
+<div id="cart-items">
+  {% for item in items %}
+    <div class="flex items-center justify-between border-b py-3">
+      <div>
+        <div class="font-medium">{{ item.book.title }}</div>
+        <div class="text-sm text-slate-500">${{ item.unit_price }}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <form hx-post="/cart/items/{{ item.id }}/update" hx-target="#cart-items" hx-swap="outerHTML" hx-trigger="change delay:200ms">
+          {% csrf_token %}
+          <input name="qty" type="number" min="1" value="{{ item.quantity }}" class="w-20 px-2 py-1 border rounded-lg" />
+        </form>
+        <form hx-post="/cart/items/{{ item.id }}/remove" hx-target="#cart-items" hx-swap="outerHTML">
+          {% csrf_token %}
+          <button class="text-rose-600">Remove</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    {% include 'components/empty_state.html' with title='Cart is empty' subtitle='Add some books to start.' %}
+  {% endfor %}
+  <div class="flex justify-between mt-4">
+    <div class="text-sm text-slate-500">Total</div>
+    <div class="font-semibold">${{ cart.total_price }}</div>
+  </div>
+</div>

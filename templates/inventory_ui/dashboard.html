@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Inventory Overview{% endblock %}
+{% block content %}
+{% include 'inventory_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Inventory Overview</h1>
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  {% for i in items %}
+    <div class="flex items-center justify-between border rounded-xl p-3">
+      <div>Edition #{{ i.book_edition_id }}</div>
+      <div class="text-sm text-slate-500">Qty: {{ i.quantity }} (Reserved {{ i.reserved_qty }})</div>
+    </div>
+  {% empty %}
+    {% include 'components/empty_state.html' with title='No inventory yet' subtitle='Create receipts to add stock.' %}
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Admin Support{% endblock %}
+{% block content %}
+{% include 'admin_ui/_nav.html' %}
+<h1 class="text-2xl font-semibold mb-4">Support Tickets</h1>
+<div class="rounded-2xl border bg-white dark:bg-slate-900 p-6">
+  {% for t in tickets %}
+    <a href="/admin-ui/support/{{ t.id }}" class="block border rounded-xl p-4 mb-2">
+      <div class="font-medium">#{{ t.id }} - {{ t.subject }}</div>
+      <div class="text-sm text-slate-500">User: {{ t.user.username }} | Status: {{ t.status }}</div>
+    </a>
+  {% empty %}
+    {% include 'components/empty_state.html' with title='No tickets' subtitle='No customer tickets yet.' %}
+  {% endfor %}
+</div>
+{% endblock %}
